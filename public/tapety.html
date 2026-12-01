@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapety: ile rolek kupić</title>
+<meta name="description" content="Ile rolek tapety kupić na pokój z odjęciem okien i drzwi. Podaj wymiary pokoju i rolki z karty, skok wzoru i naddatek, a kalkulator policzy pasy i rolki z zapasem.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='9' fill='%23e8590c'/%3E%3Cpath d='M7 16.5 16 9l9 7.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10.5 15v8h11v-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M14 19.5h4' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"><meta name="theme-color" content="#e8590c">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Budlicz, strona główna"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8590c"/><path d="M7 16.5 16 9l9 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 15v8h11v-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 19.5h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Bud<b>licz</b></span></a><nav aria-label="Kalkulatory i poradniki"><details class="grp"><summary>Fundamenty</summary><div class="dd"><a href="/beton">Beton i stal</a><a href="/lawy-czy-plyta">Ławy czy płyta</a><a href="/hydroizolacja-fundamentow">Hydroizolacja</a><a href="/wykop">Ziemia z wykopu</a></div></details><details class="grp"><summary>Konstrukcja</summary><div class="dd"><a href="/strop">Strop</a><a href="/schody">Schody</a><a href="/nadproza">Nadproża</a><a href="/dylatacje">Dylatacje</a></div></details><details class="grp"><summary>Ściany i dach</summary><div class="dd"><a href="/sciany">Pustaki na ściany</a><a href="/ocieplenie">Ocieplenie ścian</a><a href="/wspolczynnik-u">Współczynnik U</a><a href="/sciana-dzialowa">Ścianka z płyt GK</a><a href="/dach">Dach</a><a href="/welna-strop">Wełna na strop</a><a href="/folia">Folia paroizolacyjna</a><a href="/rynny">Rynny i rury</a></div></details><details class="grp cur"><summary>Wykończenie i teren</summary><div class="dd"><a href="/wylewka">Wylewka</a><a href="/kostka">Kostka i płytki</a><a href="/ogrodzenie">Ogrodzenie</a><a href="/taras">Taras</a><a href="/malowanie">Malowanie</a><a href="/tynk">Tynk na ściany</a><a href="/plytki">Płytki w łazience</a><a href="/gladz">Gładź gipsowa</a><a href="/parapety">Parapety</a><a href="/sufit-gk">Sufit z GK</a><a href="/panele-podlogowe">Panele podłogowe</a><a href="/listwy-przypodlogowe">Listwy przypodłogowe</a><a href="/tapety" aria-current="page">Tapety</a></div></details><details class="grp"><summary>Energia</summary><div class="dd"><a href="/fotowoltaika">Fotowoltaika</a><a href="/pompa-ciepla">Pompa ciepła</a><a href="/pompa-ciepla-stary-dom">Pompa w starym domu</a><a href="/moc-grzewcza">Moc grzewcza</a><a href="/ogrzewanie-podlogowe">Ogrzewanie podłogowe</a></div></details><details class="grp"><summary>Plan budowy</summary><div class="dd"><a href="/koszt-budowy">Koszt budowy domu</a><a href="/konfigurator-domu">Konfigurator domu 3D</a><a href="/ceny-budowlane">Ceny materiałów</a><a href="/etapy-budowy">Etapy budowy</a><a href="/harmonogram">Harmonogram</a><a href="/kredyt">Kredyt na budowę</a><a href="/vat-budowa">VAT 8% czy 23%</a><a href="/dzialka-zabudowa">Wskaźnik zabudowy</a><a href="/przylacza">Przyłącza</a></div></details><details class="grp"><summary>Dla firm</summary><div class="dd"><a href="/kosztorys">Kosztorys ofertowy</a><a href="/rozkroj-pretow">Rozkrój prętów</a></div></details></nav></div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Tapety: ile rolek kupić</h1>
+<p class="lead">Podaj wymiary pokoju, okna i drzwi oraz dane rolki z karty. Kalkulator policzy pasy tapety, uwzględni dopasowanie wzoru i poda liczbę rolek z zapasem.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość pokoju (m)</label><input id="dl" type="number" value="4" min="0" step="0.1"></div>
+<div><label for="sz">Szerokość pokoju (m)</label><input id="sz" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="wy">Wysokość ścian (m)</label><input id="wy" type="number" value="2.6" min="0" step="0.1"></div>
+<div><label for="otw">Okna i drzwi (m²)</label><input id="otw" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="szer">Szerokość rolki z karty (m)</label><input id="szer" type="number" value="0.53" min="0.1" step="0.01"></div>
+<div><label for="Dr">Długość rolki z karty (m)</label><input id="Dr" type="number" value="10" min="0.1" step="0.5"></div>
+<div><label for="skok">Skok wzoru z karty (cm, 0 to wzór jednolity)</label><input id="skok" type="number" value="0" min="0" step="1"></div>
+<div><label for="nad">Naddatek na docięcie pasa (cm)</label><input id="nad" type="number" value="5" min="0" step="1"></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Pokój 4 × 3 m, wysokość 2,6 m, rolka 0,53 × 10 m i naddatek 5 cm to przykłady. Wpisz dane z kart produktów. Przy wzorze ustaw skok z karty, bo pasy się wtedy wydłużają.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Powierzchnia ścian to obwód pokoju razy wysokość, minus okna i drzwi. Dzielimy ją przez szerokość jednego pasa, żeby dostać liczbę pasów. Dodajemy zapas. Długość pasa to wysokość ściany z naddatkiem, a przy wzorze zaokrąglona w górę do pełnego skoku. Potem sprawdzamy, ile pasów zmieści się w jednej rolce.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Przy wzorze pas zaczyna się od tego samego miejsca.</b> Każdy pas musi mieć wzór w tym samym punkcie, więc część folii idzie na dopasowanie. Zwiększ zapas.</div>
+<div class="tip"><b>Odcinki nad oknem i pod nim często się wykorzystuje.</b> Dlatego odjęcie okien daje wynik orientacyjny. Zapas zostaw na błędy przy cięciu.</div>
+<div class="tip"><b>Rolka ma szerokość i długość, nie tylko metry.</b> Pasy nie mieszczą się w rolce idealnie, więc końcówki to odpad. Policz pasy, a nie metry kwadratowe.</div>
+<div class="tip"><b>Podłoże musi być równe i zagruntowane.</b> Nierówna ściana prześwieca przez cienką tapetę. Grunt dobierz zgodnie z kartą tapety.</div>
+<p>Powiązane: <a href="/gladz">gładź gipsowa</a>, <a href="/malowanie">malowanie: ile farby</a>, <a href="/tynk">tynk na ściany</a>.</p>
+</main>
+<footer><div class="wrap"><span><b>Budlicz</b> · kalkulatory budowlane. Wyniki to szacunki, wiążący jest projekt i wycena wykonawcy.<br>Serwis prowadzi 3D Automation sp. z o.o., KRS&nbsp;0000632953.</span><span><a href="/polityka-prywatnosci">Prywatność</a> · <a href="/o-serwisie">O serwisie</a> · <a href="/">Wszystkie kalkulatory</a></span></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const v=id=>parseFloat($(id).value)||0;
+const f=(n,d=2)=>Number(n).toLocaleString("pl-PL",{maximumFractionDigits:d});
+const zl=n=>Number(n).toLocaleString("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2})+" zł";
+const T=(x,y,t,c="t",a="start")=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const pl=(n,a,b,c)=>{n=Math.abs(Math.round(n));return n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function tapCalc(dl,sz,wy,otw,szer,Dr,nad,skok,zap){
+  const A=Math.max(0,2*(dl+sz)*wy-otw);
+  const pasy0=A>0?Math.ceil(A/(szer*wy)-1e-9):0;
+  const pasy=Math.max(0,Math.ceil(pasy0*(1+zap/100)-1e-9));
+  let dlPasa=wy*100+nad;
+  if(skok>0) dlPasa=Math.ceil(dlPasa/skok-1e-9)*skok;
+  const naRolke=Math.floor(Dr*100/dlPasa+1e-9);
+  const rolki=pasy===0?0:(naRolke>=1?Math.ceil(pasy/naRolke-1e-9):pasy*Math.ceil(dlPasa/(Dr*100)-1e-9));
+  return {A,pasy0,pasy,dlPasa,naRolke,rolki,kupione:rolki*Dr*szer};
+}
+function licz(){
+  const szer=v("szer"), Dr=v("Dr");
+  if(!(szer>0)||!(Dr>0)||!(v("wy")>0)){$("wynik").innerHTML="Wpisz wysokość ścian oraz wymiary rolki z karty, większe od zera.";return;}
+  const r=tapCalc(v("dl"),v("sz"),v("wy"),v("otw"),szer,Dr,v("nad"),v("skok"),v("zap"));
+  $("wynik").innerHTML=`Pasy tapety: <b>${r.pasy}</b>, każdy po <b>${f(r.dlPasa,0)} cm</b><br>Rolek: <b>${r.rolki} szt.</b> (po ${f(Dr,1)} m × ${f(szer,2)} m)<br>Pole rolek: <b>${f(r.kupione,1)} m²</b>, pole ścian netto: <b>${f(r.A,1)} m²</b><div class="mut">Wynik to szacunek. Szerokość, długość rolki i skok wzoru sprawdź w karcie produktu. Różnica między polami to odpad i odcinki nad oknami.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();
+document.addEventListener("click",e=>{document.querySelectorAll(".grp[open]").forEach(d=>{if(!d.contains(e.target))d.open=false})});
+</script>
+</body>
+</html>

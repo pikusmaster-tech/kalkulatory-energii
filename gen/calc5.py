@@ -583,3 +583,54 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['tapety']=dict(title='Tapety: ile rolek kupić',
+ desc='Ile rolek tapety kupić na pokój z odjęciem okien i drzwi. Podaj wymiary pokoju i rolki z karty, skok wzoru i naddatek, a kalkulator policzy pasy i rolki z zapasem.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Tapety: ile rolek kupić</h1>
+<p class="lead">Podaj wymiary pokoju, okna i drzwi oraz dane rolki z karty. Kalkulator policzy pasy tapety, uwzględni dopasowanie wzoru i poda liczbę rolek z zapasem.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość pokoju (m)</label><input id="dl" type="number" value="4" min="0" step="0.1"></div>
+<div><label for="sz">Szerokość pokoju (m)</label><input id="sz" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="wy">Wysokość ścian (m)</label><input id="wy" type="number" value="2.6" min="0" step="0.1"></div>
+<div><label for="otw">Okna i drzwi (m²)</label><input id="otw" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="szer">Szerokość rolki z karty (m)</label><input id="szer" type="number" value="0.53" min="0.1" step="0.01"></div>
+<div><label for="Dr">Długość rolki z karty (m)</label><input id="Dr" type="number" value="10" min="0.1" step="0.5"></div>
+<div><label for="skok">Skok wzoru z karty (cm, 0 to wzór jednolity)</label><input id="skok" type="number" value="0" min="0" step="1"></div>
+<div><label for="nad">Naddatek na docięcie pasa (cm)</label><input id="nad" type="number" value="5" min="0" step="1"></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Pokój 4 × 3 m, wysokość 2,6 m, rolka 0,53 × 10 m i naddatek 5 cm to przykłady. Wpisz dane z kart produktów. Przy wzorze ustaw skok z karty, bo pasy się wtedy wydłużają.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Powierzchnia ścian to obwód pokoju razy wysokość, minus okna i drzwi. Dzielimy ją przez szerokość jednego pasa, żeby dostać liczbę pasów. Dodajemy zapas. Długość pasa to wysokość ściany z naddatkiem, a przy wzorze zaokrąglona w górę do pełnego skoku. Potem sprawdzamy, ile pasów zmieści się w jednej rolce.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Przy wzorze pas zaczyna się od tego samego miejsca.</b> Każdy pas musi mieć wzór w tym samym punkcie, więc część folii idzie na dopasowanie. Zwiększ zapas.</div>
+<div class="tip"><b>Odcinki nad oknem i pod nim często się wykorzystuje.</b> Dlatego odjęcie okien daje wynik orientacyjny. Zapas zostaw na błędy przy cięciu.</div>
+<div class="tip"><b>Rolka ma szerokość i długość, nie tylko metry.</b> Pasy nie mieszczą się w rolce idealnie, więc końcówki to odpad. Policz pasy, a nie metry kwadratowe.</div>
+<div class="tip"><b>Podłoże musi być równe i zagruntowane.</b> Nierówna ściana prześwieca przez cienką tapetę. Grunt dobierz zgodnie z kartą tapety.</div>
+<p>Powiązane: <a href="/gladz">gładź gipsowa</a>, <a href="/malowanie">malowanie: ile farby</a>, <a href="/tynk">tynk na ściany</a>.</p>
+</main>''',
+ script=_H+r'''function tapCalc(dl,sz,wy,otw,szer,Dr,nad,skok,zap){
+  const A=Math.max(0,2*(dl+sz)*wy-otw);
+  const pasy0=A>0?Math.ceil(A/(szer*wy)-1e-9):0;
+  const pasy=Math.max(0,Math.ceil(pasy0*(1+zap/100)-1e-9));
+  let dlPasa=wy*100+nad;
+  if(skok>0) dlPasa=Math.ceil(dlPasa/skok-1e-9)*skok;
+  const naRolke=Math.floor(Dr*100/dlPasa+1e-9);
+  const rolki=pasy===0?0:(naRolke>=1?Math.ceil(pasy/naRolke-1e-9):pasy*Math.ceil(dlPasa/(Dr*100)-1e-9));
+  return {A,pasy0,pasy,dlPasa,naRolke,rolki,kupione:rolki*Dr*szer};
+}
+function licz(){
+  const szer=v("szer"), Dr=v("Dr");
+  if(!(szer>0)||!(Dr>0)||!(v("wy")>0)){$("wynik").innerHTML="Wpisz wysokość ścian oraz wymiary rolki z karty, większe od zera.";return;}
+  const r=tapCalc(v("dl"),v("sz"),v("wy"),v("otw"),szer,Dr,v("nad"),v("skok"),v("zap"));
+  $("wynik").innerHTML=`Pasy tapety: <b>${r.pasy}</b>, każdy po <b>${f(r.dlPasa,0)} cm</b><br>Rolek: <b>${r.rolki} szt.</b> (po ${f(Dr,1)} m × ${f(szer,2)} m)<br>Pole rolek: <b>${f(r.kupione,1)} m²</b>, pole ścian netto: <b>${f(r.A,1)} m²</b><div class="mut">Wynik to szacunek. Szerokość, długość rolki i skok wzoru sprawdź w karcie produktu. Różnica między polami to odpad i odcinki nad oknami.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
