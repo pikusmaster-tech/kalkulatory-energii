@@ -634,3 +634,50 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['pianka']=dict(title='Pianka montażowa: ile puszek na okna i drzwi',
+ desc='Ile puszek pianki montażowej kupić na okna i drzwi. Podaj wymiary otworów i wydajność puszki z karty, a kalkulator policzy długość szczeliny z zapasem.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Pianka montażowa: ile puszek na okna i drzwi</h1>
+<p class="lead">Podaj liczbę okien i drzwi oraz ich wymiary. Kalkulator policzy długość szczeliny do wypełnienia i liczbę puszek z zapasem.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="n">Liczba okien (szt.)</label><input id="n" type="number" value="6" min="0" step="1"></div>
+<div><label for="w">Szerokość okna z ramą (cm)</label><input id="w" type="number" value="120" min="0" step="1"></div>
+<div><label for="h">Wysokość okna z ramą (cm)</label><input id="h" type="number" value="150" min="0" step="1"></div>
+<div><label for="nd">Liczba drzwi (szt.)</label><input id="nd" type="number" value="1" min="0" step="1"></div>
+<div><label for="wd">Szerokość drzwi z ościeżnicą (cm)</label><input id="wd" type="number" value="90" min="0" step="1"></div>
+<div><label for="hd">Wysokość drzwi z ościeżnicą (cm)</label><input id="hd" type="number" value="210" min="0" step="1"></div>
+<div><label for="wyd">Wydajność puszki z karty (mb szczeliny)</label><input id="wyd" type="number" value="10" min="0.1" step="0.5"></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Okna 120 × 150 cm, drzwi 90 × 210 cm, wydajność 10 mb i zapas 10 % to przykłady. Wydajność podaj z karty swojej pianki, bo zależy od szerokości szczeliny.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Okno uszczelniamy dookoła, więc szczelina to dwa razy szerokość plus dwa razy wysokość. Drzwi mają próg przy podłodze, którego się nie pianuje, więc liczymy dwie wysokości i szerokość. Długość szczeliny mnożymy przez zapas, a puszki liczymy w górę według wydajności z karty.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Pianka nie uszczelni sama.</b> Od wewnątrz i od zewnątrz szczelinę zabezpiecza się taśmami, każdą o innej roli. Sama pianka zostawia drogę dla pary i wody.</div>
+<div class="tip"><b>Pianki nie wpycha się na pełno.</b> Rośnie po nałożeniu i przy przepełnieniu wygina ramę. Wtedy okno się zacina albo nie domyka.</div>
+<div class="tip"><b>Pianka na zewnątrz wymaga osłony.</b> Promieniowanie UV ją niszczy, więc musi być przykryta tynkiem, obróbką albo taśmą zgodnie z kartą produktu.</div>
+<p>Powiązane: <a href="/folia">folia paroizolacyjna</a>, <a href="/tynk">tynk na ściany</a>, <a href="/gladz">gładź gipsowa</a>.</p>
+</main>''',
+ script=_H+r'''function piankaCalc(nOkna,w,h,nDrzwi,wd,hd,wyd,zap){
+  const mbOkna=nOkna*2*(w+h)/100;
+  const mbDrzwi=nDrzwi*(2*hd+wd)/100;
+  const mb=mbOkna+mbDrzwi;
+  const mbZap=mb*(1+zap/100);
+  const puszki=Math.max(0,Math.ceil(mbZap/wyd-1e-9));
+  return {mbOkna,mbDrzwi,mb,mbZap,puszki};
+}
+function licz(){
+  const wyd=v("wyd");
+  if(!(wyd>0)){$("wynik").innerHTML="Wpisz wydajność puszki z karty produktu, większą od zera.";return;}
+  const r=piankaCalc(v("n"),v("w"),v("h"),v("nd"),v("wd"),v("hd"),wyd,v("zap"));
+  $("wynik").innerHTML=`Szczelina do wypełnienia: <b>${f(r.mb,1)} mb</b> (okna ${f(r.mbOkna,1)} mb, drzwi ${f(r.mbDrzwi,1)} mb)<br>Z zapasem: <b>${f(r.mbZap,1)} mb</b><br>Puszek pianki: <b>${r.puszki} szt.</b> (po ${f(wyd,1)} mb)<div class="mut">Wynik to szacunek. Wydajność i sposób użycia sprawdź w karcie produktu. Próg drzwi się nie pianuje, więc nie jest liczony.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
