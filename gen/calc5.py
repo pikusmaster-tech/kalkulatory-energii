@@ -681,3 +681,51 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['siatka']=dict(title='Siatka pod tynk: ile rolek kupić',
+ desc='Ile rolek siatki z włókna szklanego kupić pod tynk na ściany. Podaj wymiary pokoju, wysokość ścian i dane rolki z karty, a kalkulator policzy pasy z zakładem i zapasem.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Siatka pod tynk: ile rolek kupić</h1>
+<p class="lead">Podaj wymiary pokoju, wysokość ścian i dane rolki z karty. Kalkulator policzy pasy siatki z zakładami na łączenia i liczbę rolek z zapasem.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość pokoju (m)</label><input id="dl" type="number" value="4" min="0" step="0.1"></div>
+<div><label for="sz">Szerokość pokoju (m)</label><input id="sz" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="wy">Wysokość ścian (m)</label><input id="wy" type="number" value="2.6" min="0" step="0.1"></div>
+<div><label for="szer">Szerokość rolki z karty (m)</label><input id="szer" type="number" value="1" min="0.1" step="0.05"></div>
+<div><label for="Dr">Długość rolki z karty (m)</label><input id="Dr" type="number" value="50" min="0.1" step="1"></div>
+<div><label for="zak">Zakład między pasami (cm)</label><input id="zak" type="number" value="10" min="0" step="1"></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Pokój 4 × 3 m, wysokość 2,6 m, rolka 1 × 50 m, zakład 10 cm i zapas 10 % to przykłady. Wpisz dane z karty swojej siatki.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Pasy układamy pionowo, jeden obok drugiego, wzdłuż całego obwodu pokoju. Każdy pas zachodzi na poprzedni o zakład, więc nowego materiału przybywa na każdym pasie tylko o szerokość rolki minus zakład. Obwód dzielimy przez tę wartość, dodajemy zapas i liczymy, ile pasów zmieści się w jednej rolce. Otworów nie odejmujemy: siatkę kładzie się na całej ścianie, a przy oknach i drzwiach zostają końcówki, które pokrywa zapas.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Na narożach i przy styku z innym materiałem kładzie się dodatkowe pasy.</b> Dotyczy to na przykład styku ze ścianką z GK. Kalkulator liczy same pasy na ścianach, więc zostaw na to zapas.</div>
+<div class="tip"><b>Zakład krótszy od zalecanego osłabia łączenie.</b> Pasy powinny zachodzić na siebie co najmniej tyle, ile zaleca producent. Oszczędność na zakładzie zwykle kończy się pęknięciem tynku.</div>
+<div class="tip"><b>Siatkę wciska się w świeżą zaprawę.</b> Nie kładzie się jej na sucho. Potem wygładź ją pacą, bez fałd i bąbli.</div>
+<div class="tip"><b>Gramatura siatki musi pasować do tynku.</b> Sprawdź w karcie systemu, jaką siatkę dać pod wybrany tynk i klej, zanim kupisz.</div>
+<p>Powiązane: <a href="/tynk">tynk na ściany</a>, <a href="/gladz">gładź gipsowa</a>, <a href="/ocieplenie">ocieplenie ścian</a>.</p>
+</main>''',
+ script=_H+r'''function siatkaCalc(dl,sz,wy,szer,Dr,zak,zap){
+  const P=2*(dl+sz);
+  const we=szer-zak/100;
+  const pasy0=P>0?Math.ceil(P/we-1e-9):0;
+  const pasy=Math.max(0,Math.ceil(pasy0*(1+zap/100)-1e-9));
+  const naRolke=Math.floor(Dr/wy+1e-9);
+  const rolki=pasy===0?0:(naRolke>=1?Math.ceil(pasy/naRolke-1e-9):pasy*Math.ceil(wy/Dr-1e-9));
+  return {P,we,pasy0,pasy,naRolke,rolki,kupione:rolki*Dr*szer,pole:P*wy};
+}
+function licz(){
+  const szer=v("szer"), Dr=v("Dr"), wy=v("wy"), zak=v("zak");
+  if(!(wy>0)||!(szer>0)||!(Dr>0)||!(szer*100>zak)){$("wynik").innerHTML="Wpisz wysokość ścian oraz wymiary rolki z karty, większe od zera. Zakład musi być mniejszy od szerokości rolki.";return;}
+  const r=siatkaCalc(v("dl"),v("sz"),wy,szer,Dr,zak,v("zap"));
+  $("wynik").innerHTML=`Obwód ścian: <b>${f(r.P,1)} m</b>, pasy bez zapasu: <b>${r.pasy0}</b><br>Pasów z zapasem: <b>${r.pasy}</b>, każdy po <b>${f(wy,2)} m</b><br>Rolek: <b>${r.rolki} szt.</b> (po ${f(Dr,0)} m × ${f(szer,2)} m)<br>Pole rolek: <b>${f(r.kupione,1)} m²</b>, pole obwodu razy wysokość: <b>${f(r.pole,1)} m²</b><div class="mut">Wynik to szacunek. Szerokość rolki, zakład i gramaturę siatki sprawdź w karcie produktu. Naroża i styki z innym materiałem liczy się osobno.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
