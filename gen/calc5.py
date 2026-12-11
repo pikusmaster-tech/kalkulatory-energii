@@ -729,3 +729,53 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['grunt']=dict(title='Grunt pod tynk i gładź: ile litrów kupić',
+ desc='Ile litrów gruntu kupić na ściany i sufit przed tynkiem, gładzią lub tapetą. Podaj wymiary pokoju, zużycie z karty i liczbę warstw, a kalkulator policzy kanistry z zapasem.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Grunt pod tynk i gładź: ile litrów kupić</h1>
+<p class="lead">Podaj wymiary pokoju, okna i drzwi oraz zużycie gruntu z karty. Kalkulator policzy litry na ściany, a jeśli chcesz, także na sufit, i liczbę kanistrów z zapasem.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość pokoju (m)</label><input id="dl" type="number" value="4" min="0" step="0.1"></div>
+<div><label for="sz">Szerokość pokoju (m)</label><input id="sz" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="wy">Wysokość ścian (m)</label><input id="wy" type="number" value="2.6" min="0" step="0.1"></div>
+<div><label for="otw">Okna i drzwi (m²)</label><input id="otw" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="suf">Dolicz sufit?</label><select id="suf"><option value="tak" selected>Tak, ściany i sufit</option><option value="nie">Nie, same ściany</option></select></div>
+<div><label for="zuz">Zużycie z karty (l na m² na warstwę)</label><input id="zuz" type="number" value="0.15" min="0" step="0.01"></div>
+<div><label for="war">Liczba warstw</label><select id="war"><option value="1" selected>1</option><option value="2">2</option></select></div>
+<div><label for="poj">Pojemność kanistra (l)</label><select id="poj"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Pokój 4 × 3 m, wysokość 2,6 m, zużycie 0,15 l na m² na warstwę i kanister 10 l to przykłady. Wpisz zużycie z karty swojego gruntu, bo zależy od podłoża i rozcieńczenia.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Powierzchnia ścian to obwód pokoju razy wysokość, minus okna i drzwi. Jeśli zaznaczysz sufit, dodajemy go w całości, bo grunt idzie na całą powierzchnię. Litry to powierzchnia razy zużycie z karty razy liczba warstw, z zapasem. Kanistry liczymy w górę.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Grunt dobiera się do podłoża, a nie do wykończenia.</b> Chłonny bloczek i gładki beton wymagają innych gruntów. Ten sam grunt pod tynk i pod tapetę nie zawsze się nadaje.</div>
+<div class="tip"><b>Rozcieńczenie zmienia zużycie.</b> Gęstszy grunt kryje mniej, a rozcieńczony wsiąka szybciej. Stosuj proporcje z karty, a nie na oko.</div>
+<div class="tip"><b>Nałożenie tynku na mokry grunt osłabia przyczepność.</b> Czas schnięcia podaje karta, a w zimnym lub wilgotnym pomieszczeniu bywa dłuższy.</div>
+<div class="tip"><b>Grunt wzmacnia podłoże, ale nie zastępuje izolacji.</b> Nie zastąpi hydroizolacji ani paroizolacji, więc ich nie pomijaj.</div>
+<p>Powiązane: <a href="/tynk">tynk na ściany</a>, <a href="/gladz">gładź gipsowa</a>, <a href="/tapety">tapety</a>.</p>
+</main>''',
+ script=_H+r'''function gruntCalc(dl,sz,wy,otw,suf,zuz,war,zap,poj){
+  const sc=Math.max(0,2*(dl+sz)*wy-otw);
+  const sufit=suf?dl*sz:0;
+  const A=sc+sufit;
+  const litry=A*zuz*war*(1+zap/100);
+  const kanistry=litry>0?Math.ceil(litry/poj-1e-9):0;
+  return {sc,sufit,A,litry,kanistry};
+}
+function licz(){
+  const zuz=v("zuz"), poj=+$("poj").value;
+  if(!(zuz>0)){$("wynik").innerHTML="Wpisz zużycie gruntu z karty produktu, większe od zera.";return;}
+  const war=+$("war").value, suf=$("suf").value==="tak";
+  const r=gruntCalc(v("dl"),v("sz"),v("wy"),v("otw"),suf,zuz,war,v("zap"),poj);
+  $("wynik").innerHTML=`Powierzchnia ścian: <b>${f(r.sc,1)} m²</b>${suf?`<br>Sufit: <b>${f(r.sufit,1)} m²</b>`:""}<br>Gruntu z zapasem: <b>${f(r.litry,1)} l</b> (${war} ${war===1?"warstwa":"warstwy"})<br>Kanistry po ${poj} l: <b>${r.kanistry} szt.</b><div class="mut">Wynik to szacunek. Zużycie i czas schnięcia sprawdź w karcie produktu. Ościeży i wnęk kalkulator nie liczy.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
