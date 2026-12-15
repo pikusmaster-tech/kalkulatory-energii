@@ -779,3 +779,52 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['farba-elewacyjna']=dict(title='Farba elewacyjna: ile litrów na elewację',
+ desc='Ile litrów farby elewacyjnej kupić na dom. Podaj wymiary budynku, okna i drzwi oraz zużycie z karty, a kalkulator policzy litry z zapasem i liczbę wiader.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Farba elewacyjna: ile litrów na elewację</h1>
+<p class="lead">Podaj wymiary budynku, wysokość elewacji i okna z drzwiami oraz zużycie farby z karty. Kalkulator policzy litry z zapasem i liczbę wiader.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość budynku (m)</label><input id="dl" type="number" value="10" min="0" step="0.1"></div>
+<div><label for="sz">Szerokość budynku (m)</label><input id="sz" type="number" value="8" min="0" step="0.1"></div>
+<div><label for="wy">Wysokość elewacji (m)</label><input id="wy" type="number" value="6" min="0" step="0.1"></div>
+<div><label for="otw">Okna i drzwi (m²)</label><input id="otw" type="number" value="30" min="0" step="0.1"></div>
+<div><label for="dod">Dodatkowe powierzchnie, np. szczyty (m²)</label><input id="dod" type="number" value="0" min="0" step="0.1"></div>
+<div><label for="zuz">Zużycie z karty (l na m² na warstwę)</label><input id="zuz" type="number" value="0.2" min="0" step="0.01"></div>
+<div><label for="war">Liczba warstw</label><select id="war"><option value="1">1</option><option value="2" selected>2</option></select></div>
+<div><label for="poj">Pojemność wiadra (l)</label><select id="poj"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Budynek 10 × 8 m, elewacja 6 m, okna i drzwi 30 m², zużycie 0,2 l na m² na warstwę i dwie warstwy to przykłady. Wpisz zużycie z karty swojej farby, bo zależy od podłoża i faktury tynku.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Obwód budynku mnożymy przez wysokość elewacji i odejmujemy okna i drzwi. Dodajemy powierzchnie, których nie ujmuje obwód, na przykład szczyty. Litry to powierzchnia razy zużycie z karty razy liczba warstw, z zapasem. Wiadra liczymy w górę.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Na elewację bierz farbę do elewacji.</b> Farba wnętrzowa nie znosi deszczu ani promieniowania UV. Sprawdź oznaczenie na karcie produktu, zanim kupisz.</div>
+<div class="tip"><b>Wilgotny tynk łuszczy farbę.</b> Przed malowaniem sprawdź wilgotność podłoża i zagruntuj je zgodnie z kartą.</div>
+<div class="tip"><b>Chropowaty tynk zjada więcej farby.</b> Zużycie z karty dotyczy zwykle gładkiego podłoża. Na strukturalnym tynku zostaw większy zapas.</div>
+<div class="tip"><b>Pogoda decyduje o terminie.</b> Farba źle schnie przy mrozie, w pełnym słońcu i przy dużej wilgotności. Zakres temperatur podaje karta produktu.</div>
+<p>Powiązane: <a href="/malowanie">malowanie: ile farby</a>, <a href="/tynk">tynk na ściany</a>, <a href="/grunt">grunt pod tynk i gładź</a>.</p>
+</main>''',
+ script=_H+r'''function farbaCalc(dl,sz,wy,otw,dod,zuz,war,zap,poj){
+  const sc=Math.max(0,2*(dl+sz)*wy-otw);
+  const A=sc+dod;
+  const litry=A*zuz*war*(1+zap/100);
+  const wiadra=litry>0?Math.ceil(litry/poj-1e-9):0;
+  return {sc,A,litry,wiadra};
+}
+function licz(){
+  const zuz=v("zuz"), poj=+$("poj").value;
+  if(!(zuz>0)){$("wynik").innerHTML="Wpisz zużycie farby z karty produktu, większe od zera.";return;}
+  const war=+$("war").value;
+  const r=farbaCalc(v("dl"),v("sz"),v("wy"),v("otw"),v("dod"),zuz,war,v("zap"),poj);
+  $("wynik").innerHTML=`Powierzchnia elewacji netto: <b>${f(r.A,1)} m²</b><br>Farby z zapasem: <b>${f(r.litry,1)} l</b> (${war} ${war===1?"warstwa":"warstwy"})<br>Wiader po ${poj} l: <b>${r.wiadra} szt.</b><div class="mut">Wynik to szacunek. Zużycie, sposób nakładania i zakres temperatur sprawdź w karcie produktu. Partię farby kupuj jednorazowo, bo odcienie mogą się różnić.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
