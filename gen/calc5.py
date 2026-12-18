@@ -828,3 +828,47 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['styropian-podloga']=dict(title='Styropian pod podłogę: ile płyt kupić',
+ desc='Ile płyt izolacji pod podłogę kupić. Podaj wymiary pomieszczenia, wymiar płyty z karty i grubość z projektu, a kalkulator policzy płyty z zapasem i objętość.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Styropian pod podłogę: ile płyt kupić</h1>
+<p class="lead">Podaj wymiary pomieszczenia, wymiar płyty z karty i grubość warstwy z projektu. Kalkulator policzy płyty z zapasem oraz objętość izolacji.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość pomieszczenia (m)</label><input id="dl" type="number" value="4" min="0" step="0.1"></div>
+<div><label for="sz">Szerokość pomieszczenia (m)</label><input id="sz" type="number" value="3" min="0" step="0.1"></div>
+<div><label for="dlp">Długość płyty z karty (m)</label><input id="dlp" type="number" value="1.2" min="0.1" step="0.01"></div>
+<div><label for="szp">Szerokość płyty z karty (m)</label><input id="szp" type="number" value="0.6" min="0.1" step="0.01"></div>
+<div><label for="gr">Grubość izolacji z projektu (cm)</label><input id="gr" type="number" value="10" min="0" step="1"></div>
+<div><label for="zap">Zapas na docinki (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Pokój 4 × 3 m, płyty 1,2 × 0,6 m, grubość 10 cm i zapas 10 % to przykłady. Wymiar płyty i grubość wpisz z karty produktu i projektu.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Płyty liczymy z powierzchni podłogi: długość razy szerokość pomieszczenia. Dodajemy zapas na docinki przy ścianach i na otwory. Liczbę płyt zaokrąglamy w górę, z płyty z karty. Objętość to powierzchnia razy grubość, bez zapasu.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Płyty pod podłogę muszą mieć większą wytrzymałość niż na ściany.</b> Na podłodze stoją meble i ludzie. Sprawdź oznaczenie na karcie, zanim kupisz.</div>
+<div class="tip"><b>Każda szpara to mostek cieplny.</b> Krawędzie płyt dociśnij do siebie, a większe szczeliny wypełnij. Szpary obniżają efekt izolacji.</div>
+<div class="tip"><b>Na izolację kładzie się folię.</b> Dzięki temu mokra wylewka nie wsiąka w szczeliny między płytami. Folię dolicz osobno.</div>
+<div class="tip"><b>Grubość bierz z projektu.</b> Od niej zależy, czy podłoga spełni wymagania cieplne. Nie wybieraj grubości tylko z tego, co jest w sklepie.</div>
+<p>Powiązane: <a href="/wylewka">wylewka</a>, <a href="/ocieplenie">ocieplenie ścian</a>, <a href="/folia">folia paroizolacyjna</a>.</p>
+</main>''',
+ script=_H+r'''function podlogaCalc(dl,sz,dlp,szp,gr,zap){
+  const A=dl*sz;
+  const m2=A*(1+zap/100);
+  const plyty=A>0?Math.ceil(m2/(dlp*szp)-1e-9):0;
+  return {A,m2,plyty,kupione:plyty*dlp*szp,objetosc:A*gr/100};
+}
+function licz(){
+  const dlp=v("dlp"), szp=v("szp");
+  if(!(dlp>0)||!(szp>0)){$("wynik").innerHTML="Wpisz wymiary płyty z karty produktu, większe od zera.";return;}
+  const r=podlogaCalc(v("dl"),v("sz"),dlp,szp,v("gr"),v("zap"));
+  $("wynik").innerHTML=`Powierzchnia podłogi: <b>${f(r.A,2)} m²</b><br>Z zapasem: <b>${f(r.m2,2)} m²</b><br>Płyt: <b>${r.plyty} szt.</b> (po ${f(dlp,2)} × ${f(szp,2)} m, pole ${f(r.kupione,2)} m²)<br>Objętość izolacji: <b>${f(r.objetosc,2)} m³</b><div class="mut">Wynik to szacunek. Wymiar płyty, wytrzymałość na ściskanie i grubość sprawdź w karcie i projekcie. Folię i taśmy liczy się osobno.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)

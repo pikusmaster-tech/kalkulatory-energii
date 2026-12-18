@@ -33,6 +33,7 @@ NEWTILES={
  '/schody':('Konstrukcja','Schody: ile stopni','Liczba stopni, wysokość i szerokość stopnia, długość biegu, reguła 2h + s.','<path d="M3 19h4v-4h4v-4h4V7h4"/>'),
  '/wykop':('Fundamenty','Ziemia z wykopu','Objętość wykopu, ilość ziemi po spulchnieniu i liczba kursów wywozu.','<path d="M3 6h18M5 6l3 12h8l3-12"/>'),
  '/ocieplenie':('Ściany i dach','Ocieplenie ścian','Płyty styropianu z zapasem, klej, dyble i przekrój warstw ściany.','<path d="M3 7h18M3 12h18M3 17h18"/>'),
+ '/styropian-podloga':('Ściany i dach','Styropian pod podłogę','Ile płyt izolacji pod podłogę z zapasem, z wymiaru płyty z karty i grubości z projektu.','<path d="M3 16h18v4H3z"/><path d="M3 12h18M7 12v4M11 12v4M15 12v4"/>'),
  '/sciana-dzialowa':('Ściany i dach','Ścianka z płyt GK','Płyty, słupki, prowadnice i wełna na ściankę działową.','<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/>'),
  '/kostka':('Wykończenie i teren','Kostka i płytki','Metry kwadratowe z zapasem, liczba elementów, podbudowa i plan układu.','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),
  '/ogrodzenie':('Wykończenie i teren','Ogrodzenie','Przęsła, słupki i beton pod fundamenty dla zadanej długości granicy.','<path d="M5 5v15M12 5v15M19 5v15M3 10h18M3 16h18"/>'),
@@ -79,7 +80,7 @@ def tile(href):
 GROUPS_IDX=[
  ('Fundamenty',['/beton','/lawy-czy-plyta','/hydroizolacja-fundamentow','/wykop']),
  ('Konstrukcja',['/strop','/schody','/nadproza','/dylatacje']),
- ('Ściany i dach',['/sciany','/ocieplenie','/wspolczynnik-u','/sciana-dzialowa','/dach','/welna-strop','/folia','/pianka','/rynny']),
+ ('Ściany i dach',['/sciany','/ocieplenie','/styropian-podloga','/wspolczynnik-u','/sciana-dzialowa','/dach','/welna-strop','/folia','/pianka','/rynny']),
  ('Wykończenie i teren',['/wylewka','/kostka','/ogrodzenie','/taras','/malowanie','/tynk','/siatka','/grunt','/farba-elewacyjna','/plytki','/gladz','/parapety','/sufit-gk','/panele-podlogowe','/listwy-przypodlogowe','/tapety']),
  ('Energia',['/fotowoltaika','/pompa-ciepla','/pompa-ciepla-stary-dom','/moc-grzewcza','/ogrzewanie-podlogowe']),
  ('Plan budowy',['/koszt-budowy','/konfigurator-domu','/ceny-budowlane','/etapy-budowy','/harmonogram','/kredyt','/vat-budowa','/dzialka-zabudowa','/przylacza']),
