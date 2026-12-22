@@ -872,3 +872,48 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['drenaz']=dict(title='Drenaż opaskowy: ile rury i żwiru kupić',
+ desc='Ile rury drenażowej i żwiru kupić na drenaż wokół budynku. Podaj wymiary budynku, szerokość wykopu i grubość żwiru, a kalkulator policzy metry rury, odcinki z karty i objętość żwiru.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Drenaż opaskowy: ile rury i żwiru kupić</h1>
+<p class="lead">Podaj wymiary budynku, szerokość wykopu i grubość warstwy żwiru. Kalkulator policzy metry rury, odcinki z karty i objętość żwiru wokół domu.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość budynku (m)</label><input id="dl" type="number" value="10" min="0" step="0.1"></div>
+<div><label for="sz">Szerokość budynku (m)</label><input id="sz" type="number" value="8" min="0" step="0.1"></div>
+<div><label for="szer">Szerokość wykopu z żwirem (m)</label><input id="szer" type="number" value="0.4" min="0" step="0.05"></div>
+<div><label for="wys">Grubość warstwy żwiru pod i nad rurą (m)</label><input id="wys" type="number" value="0.3" min="0" step="0.05"></div>
+<div><label for="dlr">Długość odcinka rury z karty (m)</label><input id="dlr" type="number" value="6" min="0.1" step="0.5"></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Budynek 10 × 8 m, wykop 0,4 m, warstwa żwiru 0,3 m, odcinek rury 6 m i zapas 10 % to przykłady. Wymiary wykopu i odcinek rury wpisz z projektu i karty produktu.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Obwód budynku to dwa razy suma długości i szerokości. Rurę liczymy na cały obwód z zapasem, a potem dzielimy na odcinki z karty i zaokrąglamy w górę. Żwir to obwód razy szerokość wykopu razy grubość warstwy, z tym samym zapasem.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Rura musi mieć spadek.</b> Leżąca płasko rura zostawia wodę w sobie i zamula się. Spadek ustala projekt, więc sprawdź go przed zasypaniem.</div>
+<div class="tip"><b>Rurę układa się w żwirze, nie w ziemi.</b> Żwir przepuszcza wodę, a gruntowa glina zatyka otwory rury.</div>
+<div class="tip"><b>Drenaż musi mieć dokąd odpływać.</b> Woda idzie do studzienki, zbiornika albo odbiornika zgodnie z projektem. Rura zakończona w gruncie nic nie odprowadzi.</div>
+<div class="tip"><b>Żwir owija się geowłókniną.</b> Dzięki temu drobny piasek nie zapycha rury. Geowłókninę dolicz osobno.</div>
+<p>Powiązane: <a href="/hydroizolacja-fundamentow">hydroizolacja fundamentów</a>, <a href="/wykop">ziemia z wykopu</a>, <a href="/lawy-czy-plyta">ławy czy płyta</a>.</p>
+</main>''',
+ script=_H+r'''function drenazCalc(dl,sz,szer,wys,dlr,zap){
+  const P=2*(dl+sz);
+  const rura=P*(1+zap/100);
+  const odcinki=P>0?Math.ceil(rura/dlr-1e-9):0;
+  const zwir=P*szer*wys*(1+zap/100);
+  return {P,rura,odcinki,zwir};
+}
+function licz(){
+  const dlr=v("dlr");
+  if(!(dlr>0)){$("wynik").innerHTML="Wpisz długość odcinka rury z karty produktu, większą od zera.";return;}
+  const r=drenazCalc(v("dl"),v("sz"),v("szer"),v("wys"),dlr,v("zap"));
+  $("wynik").innerHTML=`Obwód budynku: <b>${f(r.P,1)} m</b><br>Rura z zapasem: <b>${f(r.rura,1)} mb</b><br>Odcinków rury: <b>${r.odcinki} szt.</b> (po ${f(dlr,1)} m)<br>Żwir z zapasem: <b>${f(r.zwir,2)} m³</b><div class="mut">Wynik to szacunek. Spadek, średnicę rury i sposób odprowadzenia wody sprawdź w projekcie. Geowłókninę liczy się osobno.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)

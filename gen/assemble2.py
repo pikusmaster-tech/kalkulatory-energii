@@ -39,6 +39,7 @@ NEWTILES={
  '/ogrodzenie':('Wykończenie i teren','Ogrodzenie','Przęsła, słupki i beton pod fundamenty dla zadanej długości granicy.','<path d="M5 5v15M12 5v15M19 5v15M3 10h18M3 16h18"/>'),
  '/etapy-budowy':('Plan budowy','Etapy budowy krok po kroku','Dziesięć etapów w typowej kolejności, od projektu do odbioru.','<circle cx="6" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 12h1M14.5 12h1"/>'),
  '/hydroizolacja-fundamentow':('Fundamenty','Hydroizolacja fundamentów','Wilgoć czy woda gruntowa, izolacja pozioma, drenaż opaskowy.','<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'),
+ '/drenaz':('Fundamenty','Drenaż opaskowy','Ile metrów rury drenażowej i żwiru wokół budynku, z zapasem i odcinkami z karty produktu.','<path d="M3 9h18M3 15h18"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/>'),
  '/nadproza':('Konstrukcja','Nadproża','Jak działa nadproże, typy i co sprawdzić: rozpiętość, obciążenie, oparcie.','<path d="M3 7h18M5 7v12M19 7v12"/>'),
  '/wspolczynnik-u':('Ściany i dach','Współczynnik U ściany i dachu','Ułóż warstwy przegrody i sprawdź U, wymaganie WT 2021 i spadek temperatury w ścianie.','<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 11v6"/>'),
  '/harmonogram':('Plan budowy','Harmonogram budowy','Etapy na osi czasu od wybranego miesiąca, termin zamówienia okien i prace mokre zimą.','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h5M10 17h6"/>'),
@@ -78,7 +79,7 @@ def tile(href):
         return f'<a class="tile" href="{href}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{path}</svg></div><span class="tag">{tag}</span><b>{title}</b><span>{desc}</span></a>'
     return tiles[href]
 GROUPS_IDX=[
- ('Fundamenty',['/beton','/lawy-czy-plyta','/hydroizolacja-fundamentow','/wykop']),
+ ('Fundamenty',['/beton','/lawy-czy-plyta','/hydroizolacja-fundamentow','/drenaz','/wykop']),
  ('Konstrukcja',['/strop','/schody','/nadproza','/dylatacje']),
  ('Ściany i dach',['/sciany','/ocieplenie','/styropian-podloga','/wspolczynnik-u','/sciana-dzialowa','/dach','/welna-strop','/folia','/pianka','/rynny']),
  ('Wykończenie i teren',['/wylewka','/kostka','/ogrodzenie','/taras','/malowanie','/tynk','/siatka','/grunt','/farba-elewacyjna','/plytki','/gladz','/parapety','/sufit-gk','/panele-podlogowe','/listwy-przypodlogowe','/tapety']),

@@ -8,7 +8,7 @@ FOOTER=_src[_src.index('<footer>'):_src.index('</footer>')+len('</footer>')].rep
  '<span><a href="/">Wszystkie kalkulatory</a></span>',
  '<span><a href="/polityka-prywatnosci">Prywatność</a> · <a href="/o-serwisie">O serwisie</a> · <a href="/">Wszystkie kalkulatory</a></span>')
 GROUPS=[
- ("Fundamenty",[("/beton","Beton i stal"),("/lawy-czy-plyta","Ławy czy płyta"),("/hydroizolacja-fundamentow","Hydroizolacja"),("/wykop","Ziemia z wykopu")]),
+ ("Fundamenty",[("/beton","Beton i stal"),("/lawy-czy-plyta","Ławy czy płyta"),("/hydroizolacja-fundamentow","Hydroizolacja"),("/drenaz","Drenaż opaskowy"),("/wykop","Ziemia z wykopu")]),
  ("Konstrukcja",[("/strop","Strop"),("/schody","Schody"),("/nadproza","Nadproża"),("/dylatacje","Dylatacje")]),
  ("Ściany i dach",[("/sciany","Pustaki na ściany"),("/ocieplenie","Ocieplenie ścian"),("/styropian-podloga","Styropian pod podłogę"),("/wspolczynnik-u","Współczynnik U"),("/sciana-dzialowa","Ścianka z płyt GK"),("/dach","Dach"),("/welna-strop","Wełna na strop"),("/folia","Folia paroizolacyjna"),("/pianka","Pianka montażowa"),("/rynny","Rynny i rury")]),
  ("Wykończenie i teren",[("/wylewka","Wylewka"),("/kostka","Kostka i płytki"),("/ogrodzenie","Ogrodzenie"),("/taras","Taras"),("/malowanie","Malowanie"),("/tynk","Tynk na ściany"),("/siatka","Siatka pod tynk"),("/grunt","Grunt pod tynk"),("/farba-elewacyjna","Farba elewacyjna"),("/plytki","Płytki w łazience"),("/gladz","Gładź gipsowa"),("/parapety","Parapety"),("/sufit-gk","Sufit z GK"),("/panele-podlogowe","Panele podłogowe"),("/listwy-przypodlogowe","Listwy przypodłogowe"),("/tapety","Tapety")]),
