@@ -917,3 +917,51 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['silikon']=dict(title='Silikon do okien i drzwi: ile tub kupić',
+ desc='Ile tub silikonu kupić do uszczelnienia okien i drzwi. Podaj wymiary otworów i wydajność tuby z karty, a kalkulator policzy długość spoiny z zapasem.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Silikon do okien i drzwi: ile tub kupić</h1>
+<p class="lead">Podaj liczbę okien i drzwi oraz ich wymiary. Kalkulator policzy długość spoiny do wypełnienia i liczbę tub z zapasem.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="n">Liczba okien (szt.)</label><input id="n" type="number" value="6" min="0" step="1"></div>
+<div><label for="w">Szerokość okna z ramą (cm)</label><input id="w" type="number" value="120" min="0" step="1"></div>
+<div><label for="h">Wysokość okna z ramą (cm)</label><input id="h" type="number" value="150" min="0" step="1"></div>
+<div><label for="nd">Liczba drzwi (szt.)</label><input id="nd" type="number" value="1" min="0" step="1"></div>
+<div><label for="wd">Szerokość drzwi z ościeżnicą (cm)</label><input id="wd" type="number" value="90" min="0" step="1"></div>
+<div><label for="hd">Wysokość drzwi z ościeżnicą (cm)</label><input id="hd" type="number" value="210" min="0" step="1"></div>
+<div><label for="wyd">Wydajność tuby z karty (mb spoiny)</label><input id="wyd" type="number" value="6" min="0.1" step="0.5"></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Okna 120 × 150 cm, drzwi 90 × 210 cm, tuba 6 mb i zapas 10 % to przykłady. Wydajność podaj z karty swojego silikonu, bo zależy od grubości spoiny.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Spoina przy oknie biegnie dookoła ościeżnicy, więc to dwie szerokości plus dwie wysokości. Drzwi liczymy bez progu przy podłodze, czyli dwie wysokości i szerokość. Długość spoiny mnożymy przez zapas, a tuby liczymy w górę według wydajności z karty.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Silikon nie zastępuje taśm i pianki.</b> Taśmy i piankę montażową wykonuje się przed silikonem, bo każda warstwa ma inną rolę.</div>
+<div class="tip"><b>Pod farbę nie bierz silikonu.</b> Silikonu nie da się przemalować. Jeśli spoina ma być malowana, wybierz kit akrylowy, który farbę przyjmie.</div>
+<div class="tip"><b>Spoina musi być sucha i odtłuszczona.</b> Na mokrym, zakurzonym lub tłustym podłożu silikon nie przyczepi się. Sprawdź w karcie, czy nadaje się do materiału ościeżnicy: PVC, drewna czy metalu.</div>
+<div class="tip"><b>Gruba spoina zużywa tubę szybciej.</b> Ścięcie końcówki ustala grubość spoiny. Szeroka spoina zjada silikon szybciej, niż wskazuje wydajność z karty.</div>
+<p>Powiązane: <a href="/pianka">pianka montażowa</a>, <a href="/folia">folia paroizolacyjna</a>, <a href="/parapety">parapety</a>.</p>
+</main>''',
+ script=_H+r'''function silikonCalc(nOkna,w,h,nDrzwi,wd,hd,wyd,zap){
+  const mbOkna=nOkna*2*(w+h)/100;
+  const mbDrzwi=nDrzwi*(2*hd+wd)/100;
+  const mb=mbOkna+mbDrzwi;
+  const mbZap=mb*(1+zap/100);
+  const tuby=Math.max(0,Math.ceil(mbZap/wyd-1e-9));
+  return {mbOkna,mbDrzwi,mb,mbZap,tuby};
+}
+function licz(){
+  const wyd=v("wyd");
+  if(!(wyd>0)){$("wynik").innerHTML="Wpisz wydajność tuby z karty produktu, większą od zera.";return;}
+  const r=silikonCalc(v("n"),v("w"),v("h"),v("nd"),v("wd"),v("hd"),wyd,v("zap"));
+  $("wynik").innerHTML=`Spoina do uszczelnienia: <b>${f(r.mb,1)} mb</b> (okna ${f(r.mbOkna,1)} mb, drzwi ${f(r.mbDrzwi,1)} mb)<br>Z zapasem: <b>${f(r.mbZap,1)} mb</b><br>Tub silikonu: <b>${r.tuby} szt.</b> (po ${f(wyd,1)} mb)<div class="mut">Wynik to szacunek. Wydajność i zakres temperatur sprawdź w karcie produktu. Próg drzwi nie jest uszczelniany, więc nie jest liczony.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
