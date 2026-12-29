@@ -965,3 +965,48 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['wkrety-gk']=dict(title='Wkręty do płyt GK: ile opakowań kupić',
+ desc='Ile wkrętów i opakowań kupić do płyt gipsowo-kartonowych na ściankę lub sufit. Podaj wymiary, rozstaw profili i wkrętów z karty, a kalkulator policzy wkręty z zapasem.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Wkręty do płyt GK: ile opakowań kupić</h1>
+<p class="lead">Podaj wymiary płyt, rozstaw profili i wkrętów z karty systemu. Kalkulator policzy wkręty na całą powierzchnię z zapasem i liczbę opakowań.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="dl">Długość ścianki lub sufitu (m)</label><input id="dl" type="number" value="4" min="0" step="0.1"></div>
+<div><label for="sz">Wysokość ścianki lub szerokość sufitu (m)</label><input id="sz" type="number" value="2.6" min="0" step="0.1"></div>
+<div><label for="rp">Rozstaw profili (cm)</label><input id="rp" type="number" value="60" min="1" step="1"></div>
+<div><label for="rw">Rozstaw wkrętów wzdłuż profilu (cm)</label><input id="rw" type="number" value="25" min="1" step="1"></div>
+<div><label for="opak">Wkrętów w opakowaniu (szt.)</label><input id="opak" type="number" value="250" min="1" step="1"></div>
+<div><label for="zap">Zapas (%)</label><input id="zap" type="number" value="10" min="0" step="1"></div>
+</div>
+<p class="mut">Ścianka 4 × 2,6 m, profile co 60 cm, wkręty co 25 cm, opakowanie 250 szt. i zapas 10 % to przykłady. Rozstawy i liczbę wkrętów w opakowaniu podaj z karty swojego systemu.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Powierzchnię liczymy jako długość razy wysokość ścianki albo długość razy szerokość sufitu. Na metrze kwadratowym jest tyle profili, ile mieści się na metrze, a na każdym profilu tyle wkrętów, ile mieści się na metrze profilu. Wkręty na całość mnożymy przez zapas, a opakowania liczymy w górę.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Wkręt trzyma tylko w profilu.</b> Jeśli pod płytą nie ma profilu, wkręt wyrywa karton i nic nie trzyma. Przed wkręcaniem sprawdź, czy każdy wkręt trafia w profil.</div>
+<div class="tip"><b>Głębokość wkręcania ma znaczenie.</b> Wkręt wkręcony za głęboko rozrywa karton. Wkręt zostawiony nad płytą nie trzyma. Ustaw wkrętarkę tak, żeby łeb wszedł lekko pod powierzchnię.</div>
+<div class="tip"><b>Przy krawędziach płyty wkrętów jest więcej.</b> Wkręca się je gęściej niż w polu. Kalkulator liczy jeden rozstaw, więc krawędzie zostaw w zapasie.</div>
+<div class="tip"><b>Długość wkrętu dobiera się do płyty i profilu.</b> Za krótki nie złapie profilu, a za długi może przejść na drugą stronę ścianki. Typ i długość wybierz wg karty systemu.</div>
+<p>Powiązane: <a href="/sufit-gk">sufit z płyt GK</a>, <a href="/sciana-dzialowa">ścianka z płyt GK</a>, <a href="/gladz">gładź gipsowa</a>.</p>
+</main>''',
+ script=_H+r'''function wkretyCalc(dl,sz,rp,rw,opak,zap){
+  const pole=dl*sz;
+  const naM2=(100/rp)*(100/rw);
+  const wkrety=pole>0?Math.max(0,Math.ceil(pole*naM2*(1+zap/100)-1e-9)):0;
+  const opakowania=wkrety>0?Math.ceil(wkrety/opak-1e-9):0;
+  return {pole,naM2,wkrety,opakowania};
+}
+function licz(){
+  const rp=v("rp"), rw=v("rw"), opak=v("opak");
+  if(!(rp>0)||!(rw>0)||!(opak>0)){$("wynik").innerHTML="Wpisz rozstawy i liczbę wkrętów w opakowaniu z karty, większe od zera.";return;}
+  const r=wkretyCalc(v("dl"),v("sz"),rp,rw,opak,v("zap"));
+  $("wynik").innerHTML=`Powierzchnia płyt: <b>${f(r.pole,2)} m²</b><br>Wkrętów na m²: <b>${f(r.naM2,1)} szt.</b><br>Wkrętów z zapasem: <b>${r.wkrety} szt.</b><br>Opakowań: <b>${r.opakowania} szt.</b> (po ${f(opak,0)} szt.)<div class="mut">Wynik to szacunek. Rozstawy i liczbę wkrętów sprawdź w karcie systemu. Wkręty do profili obwodowych, wieszaki i krawędzie liczy się osobno.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
