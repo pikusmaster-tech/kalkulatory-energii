@@ -72,6 +72,7 @@ NEWTILES={
  '/folia':('Ściany i dach','Folia paroizolacyjna','Ile rolek folii paroizolacyjnej lub membrany na połać lub ścianę, z zakładami i zapasem.','<path d="M4 5h16v14H4z"/><path d="M4 9h16M4 13h16"/>'),
  '/pianka':('Ściany i dach','Pianka montażowa','Ile puszek pianki na okna i drzwi z długości szczeliny, zapasem i wydajnością z karty.','<path d="M5 4h14v4H5zM7 8v4h10V8M9 12v8M15 12v8"/>'),
  '/silikon':('Ściany i dach','Silikon do okien','Ile tub silikonu na okna i drzwi z długości spoiny, zapasem i wydajnością z karty.','<path d="M4 9h12v6H4zM16 10.5h4v3h-4zM8 9V6h5v3M7 15v3"/>'),
+ '/krokwie':('Ściany i dach','Krokwie dachowe','Jaka długość krokwi po skosie i ile sztuk na dach dwuspadowy, z kąta nachylenia i rozstawu.','<path d="M3 13L12 5l9 8"/><path d="M6 11v9h12v-9M10 20v-5h4v5"/>'),
  '/przylacza':('Plan budowy','Przyłącza do domu','Porównaj oferty na prąd, wodę, kanalizację i gaz: suma i koszt każdych 10 m.','<path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0z"/><path d="M12 17v4"/>'),
 }
 FEAT='<a class="feat" href="/konfigurator-domu"><span class="tag">Nowość</span><b>Konfigurator domu 3D</b><span>Ustaw wymiary, dach i ściany. Model rośnie od fundamentów do elewacji, a pod nim widzisz koszt każdego elementu, osobno materiał i robocizna.</span><span class="go">Otwórz konfigurator</span></a>'
@@ -83,7 +84,7 @@ def tile(href):
 GROUPS_IDX=[
  ('Fundamenty',['/beton','/lawy-czy-plyta','/hydroizolacja-fundamentow','/drenaz','/wykop']),
  ('Konstrukcja',['/strop','/schody','/nadproza','/dylatacje']),
- ('Ściany i dach',['/sciany','/ocieplenie','/styropian-podloga','/wspolczynnik-u','/sciana-dzialowa','/dach','/welna-strop','/folia','/pianka','/silikon','/rynny']),
+ ('Ściany i dach',['/sciany','/ocieplenie','/styropian-podloga','/wspolczynnik-u','/sciana-dzialowa','/dach','/krokwie','/welna-strop','/folia','/pianka','/silikon','/rynny']),
  ('Wykończenie i teren',['/wylewka','/kostka','/ogrodzenie','/taras','/malowanie','/tynk','/siatka','/grunt','/farba-elewacyjna','/plytki','/gladz','/parapety','/sufit-gk','/wkrety-gk','/panele-podlogowe','/listwy-przypodlogowe','/tapety']),
  ('Energia',['/fotowoltaika','/pompa-ciepla','/pompa-ciepla-stary-dom','/moc-grzewcza','/ogrzewanie-podlogowe']),
  ('Plan budowy',['/koszt-budowy','/konfigurator-domu','/ceny-budowlane','/etapy-budowy','/harmonogram','/kredyt','/vat-budowa','/dzialka-zabudowa','/przylacza']),

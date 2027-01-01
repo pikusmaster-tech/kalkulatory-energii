@@ -1010,3 +1010,51 @@ document.querySelector("section.calc").addEventListener("input",licz);
 document.querySelector("section.calc").addEventListener("change",licz);
 licz();'''
 )
+
+CALC5['krokwie']=dict(title='Krokwie dachowe: jaka długość i ile sztuk',
+ desc='Jaka długość krokwi po skosie i ile sztuk kupić na dach dwuspadowy. Podaj szerokość budynku, kąt nachylenia, wysięg okapu i rozstaw, a kalkulator policzy metry z zapasem.',
+ main=r'''<main class="wrap">
+<div class="crumbs"><a href="/">Budlicz</a> › Kalkulatory</div>
+<h1>Krokwie dachowe: jaka długość i ile sztuk</h1>
+<p class="lead">Podaj szerokość budynku, kąt nachylenia połaci i wysięg okapu. Kalkulator policzy długość jednej krokwi po skosie oraz liczbę sztuk na dach dwuspadowy.</p>
+<section class="calc"><div class="panel">
+<div class="grid">
+<div><label for="rozp">Szerokość budynku, rozpiętość dachu (m)</label><input id="rozp" type="number" value="8" min="0" step="0.1"></div>
+<div><label for="kat">Kąt nachylenia połaci (stopnie)</label><input id="kat" type="number" value="35" min="1" max="89" step="1"></div>
+<div><label for="okap">Wysięg okapu poziomo (m)</label><input id="okap" type="number" value="0.6" min="0" step="0.05"></div>
+<div><label for="dl">Długość budynku (m)</label><input id="dl" type="number" value="10" min="0" step="0.1"></div>
+<div><label for="rozst">Rozstaw krokwi (m)</label><input id="rozst" type="number" value="0.8" min="0.1" step="0.05"></div>
+<div><label for="zap">Zapas na krokiew (cm)</label><input id="zap" type="number" value="30" min="0" step="1"></div>
+</div>
+<p class="mut">Szerokość 8 m, kąt 35 stopni, okap 0,6 m, długość 10 m, rozstaw 0,8 m i zapas 30 cm to przykłady. Wpisz wymiary ze swojego projektu.</p>
+</div>
+<div class="out" id="wynik" aria-live="polite"></div></section>
+<h2>Jak liczymy</h2>
+<p>Krokiew biegnie od kalenicy do okapu po skosie. Odległość w poziomie to połowa szerokości budynku plus wysięg okapu. Długość po skosie to ta odległość podzielona przez cosinus kąta nachylenia. Par krokwi jest tyle, ile rozstawów mieści się na długości budynku, plus jedna. Każda para to dwie krokwie, po jednej na każdej połaci.</p>
+<h2>Na czym ludzie się mylą</h2>
+<div class="tip"><b>Kąt to stopnie, nie procenty.</b> Spadek 30 % to około 17 stopni, a nie 30. Pomylenie tych dwóch wartości daje krokwie za krótkie albo za długie.</div>
+<div class="tip"><b>Krokiew mierzy się po skosie.</b> Cięcie po poziomie daje sztukę, która nie dojdzie ani do kalenicy, ani do okapu.</div>
+<div class="tip"><b>Końce krokwi zależą od oparcia.</b> Przy kalenicy i murłacie krokiew przycina się na miejscu. Zapas w centymetrach zostaw właśnie na to dopasowanie.</div>
+<div class="tip"><b>Przekrój i rozstaw ustala projekt.</b> Kalkulator liczy długość i liczbę sztuk. Wiążący jest projekt konstrukcyjny, który określa przekrój, rozstaw i sposób oparcia.</div>
+<p>Powiązane: <a href="/dach">dach</a>, <a href="/welna-strop">wełna na strop poddasza</a>, <a href="/folia">folia paroizolacyjna</a>.</p>
+</main>''',
+ script=_H+r'''function krokwieCalc(rozp,kat,okap,L,rozst,zapCm){
+  const rad=kat*Math.PI/180;
+  const poziomo=rozp/2+okap;
+  const dl=poziomo/Math.cos(rad);
+  const dlZap=dl+zapCm/100;
+  const pary=L>0?Math.floor(L/rozst+1e-9)+1:0;
+  const sztuk=2*pary;
+  const mb=sztuk*dlZap;
+  return {poziomo,dl,dlZap,pary,sztuk,mb};
+}
+function licz(){
+  const kat=v("kat"), rozst=v("rozst");
+  if(!(kat>0&&kat<90)||!(rozst>0)){$("wynik").innerHTML="Wpisz kąt nachylenia od 1 do 89 stopni i rozstaw krokwi większy od zera.";return;}
+  const r=krokwieCalc(v("rozp"),kat,v("okap"),v("dl"),rozst,v("zap"));
+  $("wynik").innerHTML=`Długość krokwi po skosie: <b>${f(r.dl,2)} m</b><br>Z zapasem: <b>${f(r.dlZap,2)} m</b><br>Par krokwi: <b>${r.pary}</b>, sztuk łącznie: <b>${r.sztuk} szt.</b><br>Metrów bieżących: <b>${f(r.mb,1)} m</b><div class="mut">Wynik to szacunek. Przekrój, rozstaw i oparcie krokwi określa projekt konstrukcyjny, który jest wiążący.</div>`;
+}
+document.querySelector("section.calc").addEventListener("input",licz);
+document.querySelector("section.calc").addEventListener("change",licz);
+licz();'''
+)
